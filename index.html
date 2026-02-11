@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Hug Day Ladooo</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+    background: #0f0f1a;
+    color: white;
+}
+
+/* Pages */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 1.2s ease;
+}
+
+/* First page */
+#page1 {
+    flex-direction: column;
+    background: radial-gradient(circle, #1c1c2e, #090913);
+}
+
+h1 {
+    font-size: 52px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+
+button {
+    padding: 18px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(45deg, #7f00ff, #e100ff);
+    box-shadow: 0 0 25px rgba(225,0,255,0.8);
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 45px rgba(225,0,255,1);
+}
+
+/* Second page */
+#page2 {
+    background: linear-gradient(135deg, #141421, #0a0a12);
+    transform: translateY(100%);
+}
+
+/* Content layout */
+.content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 1000px;
+    padding: 20px;
+}
+
+/* Message left */
+#message {
+    width: 420px;
+    font-size: 24px;
+    color: #f5d0ff;
+    line-height: 1.6;
+    min-height: 200px;
+}
+
+/* Slideshow right */
+#slideshow {
+    position: relative;
+    width: 420px;
+    height: 420px;
+    transform: translateX(20px); /* slightly right */
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.25);
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* floating stars */
+.star {
+    position: absolute;
+    font-size: 14px;
+    opacity: 0.6;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="page1" class="page">
+    <h1>Happy Hug Day Ladooo 🤍</h1>
+    <button onclick="nextPage()">For You</button>
+</div>
+
+<div id="page2" class="page">
+    <div class="content">
+        <div id="message"></div>
+
+        <div id="slideshow">
+            <img class="slide active" src="hug1.jpg">
+            <img class="slide" src="hug2.gif">
+            <img class="slide" src="hug3.jpg">
+        </div>
+    </div>
+</div>
+
+<audio id="song" src="GaleLagJA.mp3"></audio>
+
+<script>
+function nextPage() {
+    document.getElementById("page2").style.transform = "translateY(0)";
+    document.getElementById("song").play();
+    typeText();
+    startSlideshow();
+}
+
+const text = `In your hug I find peace, warmth, and a love that feels like forever.
+Your hug is my sweetest addiction —
+the one place I never want to escape from.
+When you hold me close,
+the world disappears,
+and it’s just your heartbeat and mine
+writing a love story without words. 💗
+Happy Hug Day ladooooooo 🤍`;
+
+let i = 0;
+
+function typeText() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText, 45);
+    }
+}
+
+/* slideshow */
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slide");
+
+function startSlideshow() {
+    setInterval(() => {
+        slides[slideIndex].classList.remove("active");
+        slideIndex = (slideIndex + 1) % slides.length;
+        slides[slideIndex].classList.add("active");
+    }, 3000);
+}
+
+/* floating stars */
+for (let i = 0; i < 40; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.innerHTML = "✨";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (5 + Math.random() * 6) + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
